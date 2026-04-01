@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nandakumar Reddy A — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --white: #ffffff;
+      --off: #f7f6f3;
+      --light: #eeece8;
+      --border: #e0ddd7;
+      --text: #1a1814;
+      --muted: #9a9590;
+      --accent: #2a6496;
+      --accent-light: #e8f0f7;
+      --ink: #1a1814;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--white); color: var(--text); font-family: 'Outfit', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    /* SIDEBAR */
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 68px; border-right: 1px solid var(--border); background: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 2rem 0; z-index: 100; }
+    .sidebar-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--ink); writing-mode: vertical-rl; transform: rotate(180deg); }
+    .sidebar-links { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; list-style: none; }
+    .sidebar-links a { font-size: 0.58rem; color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: 0.15em; writing-mode: vertical-rl; transform: rotate(180deg); transition: color 0.2s; }
+    .sidebar-links a:hover { color: var(--accent); }
+    .sidebar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
+
+    main { margin-left: 68px; }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
+    .hero-left { padding: 5rem 3.5rem; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid var(--border); }
+    .hero-eyebrow { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.8rem; display: flex; align-items: center; gap: 1rem; }
+    .hero-eyebrow::before { content: ''; width: 2rem; height: 1px; background: var(--accent); display: block; }
+    h1.hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 6vw, 6.5rem); font-weight: 300; line-height: 1.0; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 1.5rem; }
+    h1.hero-name em { font-style: italic; color: var(--accent); }
+    .hero-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.8; max-width: 400px; margin-bottom: 2.5rem; }
+    .hero-contacts { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 2.5rem; }
+    .hero-contact-item { display: flex; align-items: center; gap: 0.7rem; font-size: 0.78rem; color: var(--muted); text-decoration: none; transition: color 0.2s; word-break: break-all; }
+    .hero-contact-item:hover { color: var(--accent); }
+    .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 0.75rem 1.6rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; font-family: 'Outfit', sans-serif; font-weight: 500; transition: all 0.25s; border: 1px solid transparent; }
+    .btn-dark { background: var(--ink); color: var(--white); }
+    .btn-dark:hover { background: var(--accent); }
+    .btn-outline { border-color: var(--border); color: var(--muted); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-right { padding: 5rem 3.5rem; display: flex; flex-direction: column; justify-content: space-between; background: var(--off); }
+    .hero-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 2.5rem; }
+    .hero-stat { background: var(--white); padding: 1.8rem 1.5rem; }
+    .hero-stat-val { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; line-height: 1; color: var(--ink); }
+    .hero-stat-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 0.4rem; }
+    .hero-bio-block { border-left: 2px solid var(--accent); padding-left: 1.5rem; }
+    .hero-bio-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .hero-bio-sub { font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+
+    /* SECTIONS */
+    .section-wrap { padding: 5rem 3.5rem; border-bottom: 1px solid var(--border); }
+    .section-wrap.alt { background: var(--off); }
+    .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 3.5rem; }
+    .section-num { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 300; line-height: 1; letter-spacing: -0.02em; }
+    .section-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 4rem; }
+    .about-p { font-size: 1rem; line-height: 1.9; color: #555; margin-bottom: 1.2rem; }
+    .about-p strong { color: var(--ink); font-weight: 500; }
+    .info-box { padding: 1.4rem; background: var(--off); border: 1px solid var(--border); margin-bottom: 1rem; }
+    .info-box-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    .info-box-val { font-size: 0.92rem; line-height: 1.7; }
+    .info-box.accent-box { background: var(--accent); color: white; }
+    .info-box.accent-box .info-box-label { opacity: 0.7; }
+
+    /* EDUCATION */
+    .edu-table { width: 100%; border-collapse: collapse; }
+    .edu-table tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    .edu-table tr:hover { background: var(--off); }
+    .edu-table td { padding: 1.6rem 1rem; vertical-align: top; }
+    .edu-table td:first-child { padding-left: 0; }
+    .edu-table td:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+    .edu-school { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 400; margin-bottom: 0.3rem; }
+    .edu-degree { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .edu-score { display: inline-block; margin-top: 0.5rem; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--accent); background: var(--accent-light); padding: 0.2rem 0.65rem; }
+    .edu-year { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted); }
+    .edu-place { font-size: 0.7rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* SKILLS */
+    .skills-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .skill-block { background: var(--white); padding: 2.2rem 1.8rem; transition: background 0.2s; }
+    .skill-block:hover { background: var(--accent-light); }
+    .skill-icon { font-size: 1.4rem; margin-bottom: 0.8rem; }
+    .skill-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; margin-bottom: 0.9rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { font-size: 0.65rem; padding: 0.2rem 0.6rem; background: var(--light); color: var(--text); border: 1px solid var(--border); }
+
+    /* PROJECTS */
+    .project-card { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .project-visual { background: var(--light); min-height: 300px; display: flex; align-items: center; justify-content: center; font-size: 5rem; }
+    .project-body { background: var(--white); padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .project-tag { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.9rem; }
+    .project-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; line-height: 1.1; margin-bottom: 1rem; }
+    .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.4rem; }
+    .view-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); text-decoration: none; font-weight: 500; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: all 0.2s; }
+    .view-link:hover { border-bottom-color: var(--accent); gap: 0.9rem; }
+
+    /* CERTIFICATIONS */
+    .certs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .cert-card { border: 1px solid var(--border); padding: 1.8rem; display: flex; gap: 1.2rem; align-items: flex-start; transition: all 0.25s; background: var(--white); }
+    .cert-card:hover { border-color: var(--accent); background: var(--accent-light); }
+    .cert-badge { width: 42px; height: 42px; background: var(--accent); color: white; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .cert-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; margin-bottom: 0.25rem; line-height: 1.3; }
+    .cert-issuer { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+
+    /* INTERNSHIPS */
+    .intern-card { border: 1px solid var(--border); padding: 2rem 2.5rem; display: grid; grid-template-columns: 2fr 1fr 1fr; align-items: start; gap: 1rem; transition: background 0.2s; margin-bottom: 1px; background: var(--white); }
+    .intern-card:hover { background: var(--accent-light); }
+    .intern-role { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 400; }
+    .intern-company { font-size: 0.76rem; color: var(--muted); margin-top: 0.2rem; }
+    .intern-period { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; padding-top: 0.3rem; }
+    .intern-links { display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-end; }
+
+    /* ACHIEVEMENTS */
+    .achieve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .achieve-card { border: 1px solid var(--border); padding: 1.8rem; display: flex; gap: 1rem; transition: border-color 0.2s; }
+    .achieve-card:hover { border-color: var(--accent); }
+    .achieve-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--border); line-height: 1; flex-shrink: 0; width: 2.2rem; }
+    .achieve-text { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+    .achieve-text strong { color: var(--text); font-weight: 500; }
+
+    /* FOOTER */
+    footer { padding: 3rem 3.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; border-top: 1px solid var(--border); }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; }
+    .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { font-size: 0.66rem; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .sidebar { display: none; }
+      main { margin-left: 0; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { border-top: 1px solid var(--border); }
+      .section-wrap { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .skills-layout { grid-template-columns: 1fr 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      .certs-grid { grid-template-columns: 1fr; }
+      .achieve-grid { grid-template-columns: 1fr; }
+      .intern-card { grid-template-columns: 1fr; }
+      .intern-links { align-items: flex-start; }
+      footer { flex-direction: column; padding: 2rem 1.5rem; }
+    }
+    @media (max-width: 580px) {
+      .hero-left, .hero-right { padding: 3.5rem 1.5rem; }
+      .skills-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">NR.</div>
+  <ul class="sidebar-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Edu</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#internships">Exp</a></li>
+    <li><a href="#achievements">Awards</a></li>
+  </ul>
+  <div class="sidebar-dot"></div>
+</nav>
+
+<main>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Available for Internships &amp; Roles</div>
+      <h1 class="hero-name">Nanda<br/>kumar<br/><em>Reddy A</em></h1>
+      <p class="hero-desc">B.Tech CSE · Cybersecurity · Saveetha Engineering. Oracle Certified. Passionate about building efficient, scalable software.</p>
+      <div class="hero-contacts">
+        <a class="hero-contact-item" href="mailto:andalapallinandakumarreddy5034.sse@saveetha.com">
+          <span class="dot"></span>andalapallinandakumarreddy5034.sse&#64;saveetha.com
+        </a>
+        <a class="hero-contact-item" href="tel:+919182259195">
+          <span class="dot"></span>+91 9182259195
+        </a>
+        <a class="hero-contact-item" href="https://www.linkedin.com/in/nanda-kumar-reddy-916204310/" target="_blank" rel="noopener">
+          <span class="dot"></span>linkedin.com/in/nanda-kumar-reddy-916204310
+        </a>
+        <a class="hero-contact-item" href="https://github.com/nandakumarreddy-anr" target="_blank" rel="noopener">
+          <span class="dot"></span>github.com/nandakumarreddy-anr
+        </a>
+      </div>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-dark">View My Work</a>
+        <a href="https://github.com/nandakumarreddy-anr" target="_blank" rel="noopener" class="btn btn-outline">GitHub →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-grid">
+        <div class="hero-stat"><div class="hero-stat-val">8.8</div><div class="hero-stat-label">CGPA</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">4×</div><div class="hero-stat-label">Oracle Certified</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">150+</div><div class="hero-stat-label">LeetCode Solved</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">2</div><div class="hero-stat-label">Internships</div></div>
+      </div>
+      <div class="hero-bio-block">
+        <div class="hero-bio-title">Saveetha School of Engineering</div>
+        <div class="hero-bio-sub">B.Tech · Computer Science · Cybersecurity · Chennai, India · 2023–2027</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about" class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="about-p">I'm <strong>Nandakumar Reddy A</strong>, a driven software professional pursuing B.Tech in Computer Science with specialisation in <strong>Cybersecurity</strong> at Saveetha School of Engineering, Chennai.</p>
+        <p class="about-p">My technical foundation spans <strong>C, C++, Python, Java, SQL, Data Structures and Algorithms</strong>. I aim to build efficient, scalable, and high-performance applications through strong software development and system design skills.</p>
+        <p class="about-p">Multilingual in <strong>English, Telugu, Hindi and Urdu</strong> — I bring strong communication, creativity and problem-solving to every role I take on.</p>
+      </div>
+      <div>
+        <div class="info-box">
+          <div class="info-box-label">Location</div>
+          <div class="info-box-val">Madanapalli, Annamayya<br/>Andhra Pradesh, India</div>
+        </div>
+        <div class="info-box">
+          <div class="info-box-label">Languages</div>
+          <div class="info-box-val">English · Telugu · Hindi · Urdu</div>
+        </div>
+        <div class="info-box accent-box">
+          <div class="info-box-label">Status</div>
+          <div class="info-box-val">Open to Internships &amp; Entry-level Roles</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EDUCATION ══ -->
+  <section id="education" class="section-wrap alt">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <table class="edu-table">
+      <tbody>
+        <tr>
+          <td>
+            <div class="edu-school">Saveetha School of Engineering</div>
+            <div class="edu-degree">Bachelor of Technology · Computer Science · Cybersecurity</div>
+            <div class="edu-score">CGPA: 8.8 / 10</div>
+          </td>
+          <td><div class="edu-year">2023 – 2027</div><div class="edu-place">Chennai, India</div></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="edu-school">Sri Chaitanya Junior College</div>
+            <div class="edu-degree">11th &amp; 12th Standard</div>
+            <div class="edu-score">12th: 86.5%</div>
+          </td>
+          <td><div class="edu-year">2021 – 2023</div><div class="edu-place">Andhra Pradesh, India</div></td>
+        </tr>
+        <tr>
+          <td>
+            <div class="edu-school">Sri Chaitanya Children's Academy</div>
+            <div class="edu-degree">10th Standard</div>
+            <div class="edu-score">98.5%</div>
+          </td>
+          <td><div class="edu-year">2020 – 2021</div><div class="edu-place">Andhra Pradesh, India</div></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:2rem;padding:1.4rem 1.8rem;background:var(--white);border:1px solid var(--border);">
+      <div style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">Related Coursework</div>
+      <div style="font-size:0.88rem;color:#666;">Foundations of Data Structures &amp; Algorithms · Python Libraries · Query Structure</div>
+    </div>
+  </section>
+
+  <!-- ══ SKILLS ══ -->
+  <section id="skills" class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-layout">
+      <div class="skill-block">
+        <div class="skill-icon">💻</div>
+        <div class="skill-name">Programming Languages</div>
+        <div class="pills"><span class="pill">Python</span><span class="pill">Java</span><span class="pill">C</span><span class="pill">C++</span><span class="pill">SQL</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">🧩</div>
+        <div class="skill-name">DSA &amp; Problem Solving</div>
+        <div class="pills"><span class="pill">Data Structures</span><span class="pill">Algorithms</span><span class="pill">LeetCode 150+</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">AI / Machine Learning</div>
+        <div class="pills"><span class="pill">NumPy</span><span class="pill">OpenCV</span><span class="pill">TensorFlow</span><span class="pill">Matplotlib</span><span class="pill">PCA</span><span class="pill">ANN</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">Databases</div>
+        <div class="pills"><span class="pill">SQL</span><span class="pill">Oracle DB</span><span class="pill">Query Design</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">🛠️</div>
+        <div class="skill-name">Tools &amp; Software</div>
+        <div class="pills"><span class="pill">MS Office</span><span class="pill">Excel</span><span class="pill">WordPress</span><span class="pill">Google Docs</span></div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">Web Development</div>
+        <div class="pills"><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PROJECTS ══ -->
+  <section id="projects" class="section-wrap alt">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="project-card">
+      <div class="project-visual">🧑‍🦱</div>
+      <div class="project-body">
+        <div>
+          <div class="project-tag">Machine Learning · Computer Vision</div>
+          <div class="project-name">Face Recognition using PCA &amp; ANN</div>
+          <p class="project-desc">Designed and implemented an advanced face recognition system combining Principal Component Analysis (PCA) for feature extraction with an Artificial Neural Network (ANN) for accurate classification. Reduces computational complexity while maintaining high recognition accuracy. Built using Python with NumPy, OpenCV, TensorFlow, and Matplotlib.</p>
+          <div class="pills" style="margin-bottom:1.5rem;">
+            <span class="pill">Python</span><span class="pill">PCA</span><span class="pill">ANN</span><span class="pill">TensorFlow</span><span class="pill">OpenCV</span><span class="pill">NumPy</span><span class="pill">Matplotlib</span>
+          </div>
+        </div>
+        <a href="https://drive.google.com/file/d/1pH4YRPN_m5dgNiiQNWnN9ecY_OOx7b8n/view?usp=drive_link" target="_blank" rel="noopener" class="view-link">View Project →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CERTIFICATIONS ══ -->
+  <section id="certifications" class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Certifications</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="certs-grid">
+
+      <div class="cert-card">
+        <div class="cert-badge">☕</div>
+        <div>
+          <div class="cert-name">Java SE 11 Developer</div>
+          <div class="cert-issuer">Oracle Certified Professional</div>
+          <a class="view-link" href="https://drive.google.com/file/d/1qzDpFwjU729uk2k5UfA5cZAnBPXcqkfs/view?usp=drive_open" target="_blank" rel="noopener">View Certificate →</a>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-badge">🗄</div>
+        <div>
+          <div class="cert-name">Oracle Database SQL Specialist</div>
+          <div class="cert-issuer">Oracle Certified Specialist</div>
+          <a class="view-link" href="https://drive.google.com/file/d/1iIW8fhWUr3khsJDlKaNAt6vw0Ja33OsR/view?usp=drive_open" target="_blank" rel="noopener">View Certificate →</a>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-badge">☁</div>
+        <div>
+          <div class="cert-name">OCI 2025 Generative AI Professional</div>
+          <div class="cert-issuer">Oracle Cloud Infrastructure</div>
+          <a class="view-link" href="https://drive.google.com/file/d/1Gmb2-UGgERv6szTpwasz4SGssT0wmfQZ/view?usp=drive_open" target="_blank" rel="noopener">View Certificate →</a>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-badge">🤖</div>
+        <div>
+          <div class="cert-name">OCI 2025 AI Foundations Associate</div>
+          <div class="cert-issuer">Oracle Cloud Infrastructure</div>
+          <a class="view-link" href="https://drive.google.com/file/d/1938RNj8MXx90vdQVPLgHAgHQC7VtaskC/view?usp=drive_open" target="_blank" rel="noopener">View Certificate →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ INTERNSHIPS ══ -->
+  <section id="internships" class="section-wrap alt">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="intern-card">
+      <div>
+        <div class="intern-role">AI Intern &amp; Trainee</div>
+        <div class="intern-company">iStudio Technologies</div>
+      </div>
+      <div class="intern-period">Aug – Nov 2025 · 3 months</div>
+      <div class="intern-links">
+        <a class="view-link" href="https://drive.google.com/file/d/1djz5kCY8cE-deNoNghDRpPBgJGmNLKaX/view?usp=drive_link" target="_blank" rel="noopener">Completion Certificate →</a>
+        <a class="view-link" href="https://drive.google.com/file/d/146pCRYDcFEu8rijUtYtEGmRx94pKMnMt/view?usp=drive_link" target="_blank" rel="noopener">Training Certificate →</a>
+      </div>
+    </div>
+
+    <div class="intern-card">
+      <div>
+        <div class="intern-role">Web Development Intern</div>
+        <div class="intern-company">Labmentix Pvt. Ltd.</div>
+      </div>
+      <div class="intern-period">Oct – Nov 2025 · 1 month</div>
+      <div class="intern-links">
+        <a class="view-link" href="https://drive.google.com/file/d/19qiK1dSu8pNpNAi0ur1JuYwN46gySkFs/view?usp=drive_link" target="_blank" rel="noopener">Completion Certificate →</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ ACHIEVEMENTS ══ -->
+  <section id="achievements" class="section-wrap">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Achievements</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="achieve-grid">
+      <div class="achieve-card">
+        <div class="achieve-num">01</div>
+        <div class="achieve-text">
+          <strong>Top Position</strong> in Technical Quiz &amp; Code Debugging Competition — SA Engineering College, Chennai (Oct 2024)
+        </div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-num">02</div>
+        <div class="achieve-text">
+          <strong>Best Poster Presentation</strong> award at SIMATS Engineering College<br/>
+          <a class="view-link" style="margin-top:0.6rem;" href="https://drive.google.com/file/d/1pH4YRPN_m5dgNiiQNWnN9ecY_OOx7b8n/view?usp=drive_link" target="_blank" rel="noopener">View Award Photo →</a>
+        </div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-num">03</div>
+        <div class="achieve-text">Solved <strong>150+ LeetCode Problems</strong> (2025–Present), including advanced-level programs</div>
+      </div>
+      <div class="achieve-card">
+        <div class="achieve-num">04</div>
+        <div class="achieve-text">Delivered multiple <strong>technical presentations</strong> showcasing coding and AI development expertise</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-logo">Nandakumar Reddy A</div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/nanda-kumar-reddy-916204310/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/nandakumarreddy-anr" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:andalapallinandakumarreddy5034.sse@saveetha.com">Email</a>
+      <a href="tel:+919182259195">+91 9182259195</a>
+    </div>
+    <div class="footer-copy">© 2026 Nandakumar Reddy A</div>
+  </footer>
+
+</main>
+</body>
+</html>
